@@ -1,0 +1,31 @@
+{
+  "Audio": {
+    "SampleRate": 48000,
+    "LatencyMs": 8,
+    "OutputDeviceIndex": -1,
+    "InputDeviceIndex": -1,
+    "ChannelPair": "1/2"
+  },
+  "BackgroundInput": {
+    "Enabled": false,
+    "RequireModifierCombo": false,
+    "ForegroundOnTrigger": false,
+    "OnlyPlaylists": false
+  },
+  "Preferences": {
+    "Theme": "system",
+    "UiRefreshRate": 30,
+    "ChannelMeterSize": "normal",
+    "DefaultViewMode": "Detailed",
+    "AnimatedKeyGlow": true,
+    "InfiniteUndo": true
+  },
+  "MasterDynamics": {
+    "Enabled": true,
+    "ThresholdDb": -4,
+    "Ratio": 4
+  },
+  "MasterVolume": 1,
+  "SaveMidiInKeymap": true,
+  "MidiCcRules": []
+}

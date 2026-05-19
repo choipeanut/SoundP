@@ -1,0 +1,25 @@
+<UserControl
+    x:Class="Pulseboard.ui.ChannelsMeterView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Border Background="#111923" BorderBrush="#243041" BorderThickness="1" CornerRadius="6" Padding="6">
+    <StackPanel Spacing="4">
+      <TextBlock FontWeight="Bold" Text="Channels Meter" />
+      <ItemsControl ItemsSource="{Binding Channels}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <Border Background="#1b2735" BorderBrush="#2f3e52" BorderThickness="1" CornerRadius="4" Margin="0,2,0,2" Padding="6">
+              <Grid ColumnDefinitions="2*,3*,Auto,Auto" RowDefinitions="Auto,Auto">
+                <TextBlock FontWeight="SemiBold" Text="{Binding KeyLabel}" />
+                <TextBlock Grid.Column="1" Margin="8,0,0,0" Text="{Binding SoundName}" />
+                <Button Grid.Column="2" Margin="8,0,0,0" Click="OnToggleTime" Content="{Binding TimeLabel}" />
+                <Button Grid.Column="3" Margin="8,0,0,0" Click="OnKill" Content="Kill" />
+                <ProgressBar Grid.Row="1" Grid.ColumnSpan="4" Height="6" Maximum="1" Minimum="0" Value="{Binding Progress}" />
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+  </Border>
+</UserControl>

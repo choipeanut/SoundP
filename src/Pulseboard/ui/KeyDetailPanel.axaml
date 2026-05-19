@@ -1,0 +1,98 @@
+<UserControl
+    x:Class="Pulseboard.ui.KeyDetailPanel"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:state="clr-namespace:Pulseboard.state"
+    xmlns:ui="clr-namespace:Pulseboard.ui;assembly=Pulseboard"
+    xmlns:waveform="clr-namespace:Pulseboard.waveform;assembly=Pulseboard">
+  <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+    <Border Background="#121820" BorderBrush="#243041" BorderThickness="1" CornerRadius="6" Padding="8">
+      <Grid RowDefinitions="Auto,Auto,*">
+      <Grid ColumnDefinitions="Auto,Auto,Auto,*">
+        <TextBlock VerticalAlignment="Center" Text="View" />
+        <ComboBox Grid.Column="1" Margin="8,0,0,0" Focusable="False" IsTabStop="False" ItemsSource="{Binding DetailModes}" SelectedItem="{Binding DetailViewMode, Mode=TwoWay}" Width="120" />
+        <TextBlock Grid.Column="2" Margin="8,0,0,0" VerticalAlignment="Center" Text="Search" />
+        <TextBox Grid.Column="3" Margin="8,0,0,0" Text="{Binding SearchText, Mode=TwoWay}" Watermark="Find key label..." />
+      </Grid>
+
+      <Grid Grid.Row="1" Margin="0,8,0,0" ColumnDefinitions="2*,2*,2*,2*,2*">
+        <StackPanel Spacing="4">
+          <TextBlock FontWeight="Bold" Text="File" />
+          <TextBlock FontSize="12" Text="{Binding SelectedKey.Model.SoundRef}" TextWrapping="Wrap" />
+        </StackPanel>
+        <StackPanel Grid.Column="1" Margin="8,0,0,0" Spacing="4">
+          <TextBlock FontWeight="Bold" Text="Label" />
+          <TextBox Text="{Binding SelectedKey.Label, Mode=TwoWay}" />
+        </StackPanel>
+        <StackPanel Grid.Column="2" Margin="8,0,0,0" Spacing="4">
+          <TextBlock FontWeight="Bold" Text="Color" />
+          <TextBox Text="{Binding SelectedKey.ColorHex, Mode=TwoWay}" />
+        </StackPanel>
+        <StackPanel Grid.Column="3" Margin="8,0,0,0" Spacing="4">
+          <TextBlock FontWeight="Bold" Text="Key Mode" />
+          <ComboBox Focusable="False" IsTabStop="False" ItemsSource="{Binding KeyModes}" SelectedItem="{Binding SelectedKey.Model.KeyMode, Mode=TwoWay}" />
+        </StackPanel>
+        <StackPanel Grid.Column="4" Margin="8,0,0,0" Spacing="4">
+          <TextBlock FontWeight="Bold" Text="Shift Mode" />
+          <ComboBox Focusable="False" IsTabStop="False" ItemsSource="{Binding KeyModes}" SelectedItem="{Binding SelectedKey.Model.ShiftKeyMode, Mode=TwoWay}" />
+        </StackPanel>
+      </Grid>
+
+      <Grid Grid.Row="2" Margin="0,8,0,0" ColumnDefinitions="2*,2*,2*,2*">
+        <StackPanel Spacing="8">
+          <TextBlock FontWeight="Bold" Text="Effects" />
+          <TextBlock Text="Volume" />
+          <Slider Maximum="4" Minimum="0" Value="{Binding SelectedKey.Model.Effects.Volume, Mode=TwoWay}" />
+          <TextBlock Text="Pan" />
+          <Slider Maximum="1" Minimum="-1" Value="{Binding SelectedKey.Model.Effects.Pan, Mode=TwoWay}" />
+          <TextBlock Text="Speed Pitch" />
+          <Slider Maximum="2" Minimum="0.5" Value="{Binding SelectedKey.Model.Effects.SpeedPitch, Mode=TwoWay}" />
+          <CheckBox Content="Lock Pitch" IsChecked="{Binding SelectedKey.Model.Effects.LockPitch, Mode=TwoWay}" />
+        </StackPanel>
+
+        <StackPanel Grid.Column="1" Margin="8,0,0,0" Spacing="8">
+          <TextBlock FontWeight="Bold" Text="Offsets / Loop" />
+          <TextBlock Text="Start Offset (samples)" />
+          <TextBox Text="{Binding SelectedKey.Model.Offsets.StartOffsetSamples, Mode=TwoWay}" />
+          <TextBlock Text="End Offset (samples)" />
+          <TextBox Text="{Binding SelectedKey.Model.Offsets.EndOffsetSamples, Mode=TwoWay}" />
+          <CheckBox Content="Loop" IsChecked="{Binding SelectedKey.Model.Loop, Mode=TwoWay}" />
+          <CheckBox Content="Limit 1 Play" IsChecked="{Binding SelectedKey.Model.LimitOnePlay, Mode=TwoWay}" />
+        </StackPanel>
+
+        <StackPanel Grid.Column="2" Margin="8,0,0,0" Spacing="8">
+          <TextBlock FontWeight="Bold" Text="Fade / Priority / MIDI" />
+          <TextBlock Text="Fade In (sec)" />
+          <TextBox
+              x:Name="FadeInSecondsBox"
+              KeyDown="OnFadeFieldKeyDown"
+              Text="{Binding SelectedFadeInSeconds, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+              Watermark="예: 0.08" />
+          <TextBlock Text="Fade Out (sec)" />
+          <TextBox
+              x:Name="FadeOutSecondsBox"
+              KeyDown="OnFadeFieldKeyDown"
+              Text="{Binding SelectedFadeOutSeconds, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+              Watermark="예: 0.25" />
+          <TextBlock Text="Priority" />
+          <ComboBox Focusable="False" IsTabStop="False" ItemsSource="{Binding Priorities}" SelectedItem="{Binding SelectedKey.Model.Priority, Mode=TwoWay}" />
+          <TextBlock Text="MIDI Note" />
+          <TextBox Text="{Binding SelectedKey.Model.Midi.NoteNumber, Mode=TwoWay}" />
+        </StackPanel>
+
+        <StackPanel Grid.Column="3" Margin="8,0,0,0" Spacing="8">
+          <TextBlock FontWeight="Bold" Text="Waveform / Playlist" />
+          <waveform:WaveformView
+              x:Name="WaveformPreview"
+              Height="120"
+              EndNormalized="{Binding WaveEndNormalized}"
+              Peaks="{Binding WaveformPeaks}"
+              StartNormalized="{Binding WaveStartNormalized}" />
+          <TextBlock FontWeight="SemiBold" Text="Playlist Editor" />
+          <ui:PlaylistEditor />
+        </StackPanel>
+      </Grid>
+      </Grid>
+    </Border>
+  </ScrollViewer>
+</UserControl>

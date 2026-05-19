@@ -1,0 +1,61 @@
+<Window
+    x:Class="Pulseboard.app.MainWindow"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:shared="clr-namespace:Pulseboard.shared"
+    xmlns:ui="clr-namespace:Pulseboard.ui;assembly=Pulseboard"
+    Height="980"
+    MinHeight="720"
+    MinWidth="1280"
+    Title="Pulseboard">
+  <Window.Resources>
+    <shared:BoolToOnOffTextConverter x:Key="OnOffText" />
+  </Window.Resources>
+
+  <Grid RowDefinitions="Auto,*,Auto" Margin="10">
+    <Border Background="#121820" BorderBrush="#243041" BorderThickness="1" CornerRadius="8" Padding="8">
+      <Grid ColumnDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,*">
+        <Button Margin="2" Content="New Keymap" Click="OnNewKeymap" />
+        <Button Grid.Column="1" Margin="2" Content="Open Keymap" Click="OnOpenKeymap" />
+        <Button Grid.Column="2" Margin="2" Content="Save" Click="OnSaveKeymap" />
+        <Button Grid.Column="3" Margin="2" Content="Save As" Click="OnSaveAsKeymap" />
+        <Button Grid.Column="4" Margin="2" Content="Save With Sounds" Click="OnSaveWithSounds" />
+        <Button Grid.Column="5" Margin="2" Content="Recent" Click="OnRecentKeymaps" />
+        <Button Grid.Column="6" Margin="2" Content="Undo" Command="{Binding UndoCommand}" />
+        <Button Grid.Column="7" Margin="2" Content="Redo" Command="{Binding RedoCommand}" />
+        <Button Grid.Column="8" Margin="2" Content="Preferences" Click="OnPreferences" />
+        <Button Grid.Column="9" Margin="2" Content="New Instance" Click="OnNewInstance" />
+        <Button Grid.Column="10" Margin="2" Content="Print Keymap" Click="OnPrintKeymap" />
+        <Button Grid.Column="11" Margin="2" Content="Help" Click="OnHelp" />
+        <Button Grid.Column="12" Margin="2" Content="About" Click="OnAbout" />
+        <Button Grid.Column="13" Margin="2" Content="{Binding OutputRecordingEnabled, Converter={StaticResource OnOffText}, ConverterParameter='Output Rec '}" Click="OnToggleOutputRecording" />
+        <StackPanel Grid.Column="14" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+          <TextBlock VerticalAlignment="Center" Text="Master" />
+          <Slider Maximum="2" Minimum="0" Value="{Binding MasterVolume, Mode=TwoWay}" Width="180" />
+          <CheckBox VerticalAlignment="Center" Content="Limiter/Comp" IsChecked="True" />
+          <ProgressBar Height="14" Maximum="1" Minimum="0" Value="{Binding InputLevel}" Width="120" />
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <Grid Grid.Row="1" RowDefinitions="3*,6,2*" Margin="0,8,0,8">
+      <Grid ColumnDefinitions="3*,2*">
+        <ui:KeyboardView x:Name="KeyboardViewControl" />
+        <ui:ChannelsMeterView Grid.Column="1" Margin="8,0,0,0" />
+      </Grid>
+
+      <GridSplitter
+          Grid.Row="1"
+          HorizontalAlignment="Stretch"
+          ResizeDirection="Rows"
+          ResizeBehavior="PreviousAndNext"
+          Background="#243041" />
+
+      <ui:KeyDetailPanel Grid.Row="2" Margin="0,8,0,0" />
+    </Grid>
+
+    <Border Grid.Row="2" Background="#111823" BorderBrush="#243041" BorderThickness="1" CornerRadius="6" Padding="6">
+      <TextBlock Text="{Binding StatusText}" />
+    </Border>
+  </Grid>
+</Window>

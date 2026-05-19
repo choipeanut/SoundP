@@ -1,0 +1,363 @@
+{
+  "version": "1.0.0",
+  "keys": [
+    {
+      "keyCode": 17,
+      "keyName": "Q",
+      "label": "Pulse Hit",
+      "colorHex": "#2d4668",
+      "soundRef": "..\\assets\\samples\\pulse_hit.wav",
+      "playlist": null,
+      "keyMode": "Sustain",
+      "shiftKeyMode": "Restart",
+      "fade": {
+        "fadeInMs": 5,
+        "fadeOutMs": 80,
+        "curve": "Linear",
+        "fadeOutToEnd": false,
+        "fadeToPause": false
+      },
+      "loop": false,
+      "priority": "Normal",
+      "autoKillGroup": null,
+      "limitOnePlay": false,
+      "offsets": {
+        "startOffsetSamples": 0,
+        "endOffsetSamples": 0
+      },
+      "effects": {
+        "volume": 1.0,
+        "pan": -0.25,
+        "speedPitch": 1.0,
+        "processedPitchSemitones": 0,
+        "lockPitch": false,
+        "filter": {
+          "lowpassHz": 20000,
+          "highpassHz": 20,
+          "eq": {
+            "lowDb": 0,
+            "midDb": 0,
+            "highDb": 0
+          }
+        },
+        "distortion": {
+          "drive": 0,
+          "wetMix": 0
+        },
+        "ringMod": {
+          "frequencyHz": 30,
+          "wetMix": 0
+        },
+        "reverb": {
+          "presetId": "small-room",
+          "impulseResponsePath": null,
+          "wetMix": 0.2
+        },
+        "randomization": {
+          "volume": {
+            "min": 0.95,
+            "max": 1.05
+          },
+          "pan": {
+            "min": -0.05,
+            "max": 0.05
+          },
+          "speedPitch": {
+            "min": 1.0,
+            "max": 1.0
+          },
+          "processedPitchSemitones": {
+            "min": 0,
+            "max": 0
+          }
+        }
+      },
+      "midi": {
+        "inputDevice": null,
+        "midiChannel": -1,
+        "noteNumber": 60
+      }
+    },
+    {
+      "keyCode": 18,
+      "keyName": "W",
+      "label": "Pulse Snap",
+      "colorHex": "#2d4668",
+      "soundRef": "..\\assets\\samples\\pulse_snap.wav",
+      "playlist": null,
+      "keyMode": "Sustain",
+      "shiftKeyMode": "Sustain",
+      "fade": {
+        "fadeInMs": 5,
+        "fadeOutMs": 90,
+        "curve": "Linear",
+        "fadeOutToEnd": false,
+        "fadeToPause": false
+      },
+      "loop": false,
+      "priority": "Normal",
+      "autoKillGroup": 1,
+      "limitOnePlay": false,
+      "offsets": {
+        "startOffsetSamples": 0,
+        "endOffsetSamples": 0
+      },
+      "effects": {
+        "volume": 0.9,
+        "pan": 0.0,
+        "speedPitch": 1.0,
+        "processedPitchSemitones": 0,
+        "lockPitch": false,
+        "filter": {
+          "lowpassHz": 20000,
+          "highpassHz": 20,
+          "eq": {
+            "lowDb": 0,
+            "midDb": 0,
+            "highDb": 0
+          }
+        },
+        "distortion": {
+          "drive": 0,
+          "wetMix": 0
+        },
+        "ringMod": {
+          "frequencyHz": 30,
+          "wetMix": 0
+        },
+        "reverb": {
+          "presetId": "small-room",
+          "impulseResponsePath": null,
+          "wetMix": 0.15
+        },
+        "randomization": {
+          "volume": {
+            "min": 1,
+            "max": 1
+          },
+          "pan": {
+            "min": 0,
+            "max": 0
+          },
+          "speedPitch": {
+            "min": 1,
+            "max": 1
+          },
+          "processedPitchSemitones": {
+            "min": 0,
+            "max": 0
+          }
+        }
+      },
+      "midi": {
+        "inputDevice": null,
+        "midiChannel": -1,
+        "noteNumber": 61
+      }
+    },
+    {
+      "keyCode": 19,
+      "keyName": "E",
+      "label": "Pulse Whoosh",
+      "colorHex": "#2d4668",
+      "soundRef": "..\\assets\\samples\\pulse_whoosh.wav",
+      "playlist": null,
+      "keyMode": "Fade",
+      "shiftKeyMode": "Kill",
+      "fade": {
+        "fadeInMs": 30,
+        "fadeOutMs": 220,
+        "curve": "Linear",
+        "fadeOutToEnd": false,
+        "fadeToPause": false
+      },
+      "loop": true,
+      "priority": "AutoFade",
+      "autoKillGroup": null,
+      "limitOnePlay": false,
+      "offsets": {
+        "startOffsetSamples": 0,
+        "endOffsetSamples": 0
+      },
+      "effects": {
+        "volume": 0.7,
+        "pan": 0.3,
+        "speedPitch": 1.0,
+        "processedPitchSemitones": 0,
+        "lockPitch": false,
+        "filter": {
+          "lowpassHz": 20000,
+          "highpassHz": 20,
+          "eq": {
+            "lowDb": 0,
+            "midDb": 0,
+            "highDb": 0
+          }
+        },
+        "distortion": {
+          "drive": 0,
+          "wetMix": 0
+        },
+        "ringMod": {
+          "frequencyHz": 30,
+          "wetMix": 0
+        },
+        "reverb": {
+          "presetId": "small-room",
+          "impulseResponsePath": null,
+          "wetMix": 0.35
+        },
+        "randomization": {
+          "volume": {
+            "min": 1,
+            "max": 1
+          },
+          "pan": {
+            "min": 0,
+            "max": 0
+          },
+          "speedPitch": {
+            "min": 1,
+            "max": 1
+          },
+          "processedPitchSemitones": {
+            "min": 0,
+            "max": 0
+          }
+        }
+      },
+      "midi": {
+        "inputDevice": null,
+        "midiChannel": -1,
+        "noteNumber": 62
+      }
+    },
+    {
+      "keyCode": 20,
+      "keyName": "R",
+      "label": "Demo Playlist",
+      "colorHex": "#d45d79",
+      "soundRef": null,
+      "playlist": {
+        "queueMode": "Sequential",
+        "advanceMode": "Auto",
+        "loop": false,
+        "shuffle": false,
+        "items": [
+          {
+            "targetKeyCode": 17,
+            "delayMs": 150
+          },
+          {
+            "targetKeyCode": 18,
+            "delayMs": 150
+          },
+          {
+            "targetKeyCode": 19,
+            "delayMs": 0
+          }
+        ]
+      },
+      "keyMode": "Restart",
+      "shiftKeyMode": "Kill",
+      "fade": {
+        "fadeInMs": 10,
+        "fadeOutMs": 120,
+        "curve": "Linear",
+        "fadeOutToEnd": false,
+        "fadeToPause": false
+      },
+      "loop": false,
+      "priority": "Normal",
+      "autoKillGroup": null,
+      "limitOnePlay": false,
+      "offsets": {
+        "startOffsetSamples": 0,
+        "endOffsetSamples": 0
+      },
+      "effects": {
+        "volume": 1,
+        "pan": 0,
+        "speedPitch": 1,
+        "processedPitchSemitones": 0,
+        "lockPitch": false,
+        "filter": {
+          "lowpassHz": 20000,
+          "highpassHz": 20,
+          "eq": {
+            "lowDb": 0,
+            "midDb": 0,
+            "highDb": 0
+          }
+        },
+        "distortion": {
+          "drive": 0,
+          "wetMix": 0
+        },
+        "ringMod": {
+          "frequencyHz": 30,
+          "wetMix": 0
+        },
+        "reverb": {
+          "presetId": "small-room",
+          "impulseResponsePath": null,
+          "wetMix": 0
+        },
+        "randomization": {
+          "volume": {
+            "min": 1,
+            "max": 1
+          },
+          "pan": {
+            "min": 0,
+            "max": 0
+          },
+          "speedPitch": {
+            "min": 1,
+            "max": 1
+          },
+          "processedPitchSemitones": {
+            "min": 0,
+            "max": 0
+          }
+        }
+      },
+      "midi": {
+        "inputDevice": null,
+        "midiChannel": -1,
+        "noteNumber": 63
+      }
+    }
+  ],
+  "globalSettings": {
+    "audio": {
+      "sampleRate": 48000,
+      "latencyMs": 8,
+      "outputDeviceIndex": -1,
+      "inputDeviceIndex": 0,
+      "channelPair": "1/2"
+    },
+    "backgroundInput": {
+      "enabled": false,
+      "requireModifierCombo": false,
+      "foregroundOnTrigger": false,
+      "onlyPlaylists": false
+    },
+    "preferences": {
+      "theme": "system",
+      "uiRefreshRate": 30,
+      "channelMeterSize": "normal",
+      "defaultViewMode": "Detailed",
+      "animatedKeyGlow": true,
+      "infiniteUndo": true
+    },
+    "masterDynamics": {
+      "enabled": true,
+      "thresholdDb": -4,
+      "ratio": 4
+    },
+    "masterVolume": 1.0,
+    "saveMidiInKeymap": true,
+    "midiCcRules": []
+  }
+}

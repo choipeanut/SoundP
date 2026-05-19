@@ -1,0 +1,33 @@
+[Version]
+Class=IEXPRESS
+SEDVersion=3
+[Options]
+PackagePurpose=InstallApp
+ShowInstallProgramWindow=1
+HideExtractAnimation=1
+UseLongFileName=1
+InsideCompressed=0
+CAB_FixedSize=0
+CAB_ResvCodeSigning=0
+RebootMode=N
+InstallPrompt=
+DisplayLicense=
+FinishMessage=Pulseboard installation completed.
+TargetName=C:\Users\103so\Desktop\sound\dist\\installer\Pulseboard-Setup-0.1.0.exe
+FriendlyName=Pulseboard Setup
+AppLaunched=install.cmd
+PostInstallCmd=<None>
+AdminQuietInstCmd=
+UserQuietInstCmd=
+SourceFiles=SourceFiles
+[SourceFiles]
+SourceFiles0=C:\Users\103so\Desktop\sound\dist\\installer\\stage
+[SourceFiles0]
+Pulseboard.exe=
+demo.keymap=
+pulse_hit.wav=
+pulse_snap.wav=
+pulse_whoosh.wav=
+install.ps1=
+uninstall.ps1=
+install.cmd=

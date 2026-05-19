@@ -1,0 +1,124 @@
+<UserControl
+    x:Class="Pulseboard.ui.KeyboardView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:shared="clr-namespace:Pulseboard.shared"
+    xmlns:state="clr-namespace:Pulseboard.state">
+  <UserControl.Resources>
+    <shared:VisualStateToBrushConverter x:Key="StateBrush" />
+    <shared:BoolToBrushConverter x:Key="SelectionBrush" />
+    <shared:BoolToThicknessConverter x:Key="SelectionThickness" />
+  </UserControl.Resources>
+
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+    <StackPanel Spacing="8">
+      <Expander IsExpanded="{Binding IsMainSectionOpen, Mode=TwoWay}">
+        <Expander.Header>
+          <TextBlock FontWeight="Bold" Text="Main Keys" />
+        </Expander.Header>
+        <ItemsControl ItemsSource="{Binding MainKeys}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <WrapPanel />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="state:KeyBindingViewModel">
+              <Border
+                  Margin="2"
+                  Padding="5"
+                  MinWidth="68"
+                  MinHeight="44"
+                  DragDrop.AllowDrop="True"
+                  Background="{Binding VisualState, Converter={StaticResource StateBrush}}"
+                  BorderBrush="{Binding IsSelected, Converter={StaticResource SelectionBrush}}"
+                  BorderThickness="{Binding IsSelected, Converter={StaticResource SelectionThickness}}"
+                  CornerRadius="6"
+                  DragDrop.Drop="OnDrop"
+                  DragDrop.DragOver="OnDragOver"
+                  PointerMoved="OnKeyPointerMoved"
+                  PointerPressed="OnKeyPointerPressed">
+                <StackPanel Spacing="2">
+                  <TextBlock FontSize="11" Foreground="#a0aec0" Text="{Binding KeyName}" />
+                  <TextBlock FontSize="12" FontWeight="SemiBold" Text="{Binding Label}" TextWrapping="Wrap" />
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </Expander>
+
+      <Expander IsExpanded="{Binding IsNavSectionOpen, Mode=TwoWay}">
+        <Expander.Header>
+          <TextBlock FontWeight="Bold" Text="Navigation Keys" />
+        </Expander.Header>
+        <ItemsControl ItemsSource="{Binding NavigationKeys}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <WrapPanel />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="state:KeyBindingViewModel">
+              <Border
+                  Margin="2"
+                  Padding="5"
+                  MinWidth="88"
+                  MinHeight="44"
+                  DragDrop.AllowDrop="True"
+                  Background="{Binding VisualState, Converter={StaticResource StateBrush}}"
+                  BorderBrush="{Binding IsSelected, Converter={StaticResource SelectionBrush}}"
+                  BorderThickness="{Binding IsSelected, Converter={StaticResource SelectionThickness}}"
+                  CornerRadius="6"
+                  DragDrop.Drop="OnDrop"
+                  DragDrop.DragOver="OnDragOver"
+                  PointerMoved="OnKeyPointerMoved"
+                  PointerPressed="OnKeyPointerPressed">
+                <StackPanel Spacing="2">
+                  <TextBlock FontSize="11" Foreground="#a0aec0" Text="{Binding KeyName}" />
+                  <TextBlock FontSize="12" FontWeight="SemiBold" Text="{Binding Label}" TextWrapping="Wrap" />
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </Expander>
+
+      <Expander IsExpanded="{Binding IsNumpadSectionOpen, Mode=TwoWay}">
+        <Expander.Header>
+          <TextBlock FontWeight="Bold" Text="Numpad" />
+        </Expander.Header>
+        <ItemsControl ItemsSource="{Binding NumpadKeys}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <WrapPanel />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="state:KeyBindingViewModel">
+              <Border
+                  Margin="2"
+                  Padding="5"
+                  MinWidth="88"
+                  MinHeight="44"
+                  DragDrop.AllowDrop="True"
+                  Background="{Binding VisualState, Converter={StaticResource StateBrush}}"
+                  BorderBrush="{Binding IsSelected, Converter={StaticResource SelectionBrush}}"
+                  BorderThickness="{Binding IsSelected, Converter={StaticResource SelectionThickness}}"
+                  CornerRadius="6"
+                  DragDrop.Drop="OnDrop"
+                  DragDrop.DragOver="OnDragOver"
+                  PointerMoved="OnKeyPointerMoved"
+                  PointerPressed="OnKeyPointerPressed">
+                <StackPanel Spacing="2">
+                  <TextBlock FontSize="11" Foreground="#a0aec0" Text="{Binding KeyName}" />
+                  <TextBlock FontSize="12" FontWeight="SemiBold" Text="{Binding Label}" TextWrapping="Wrap" />
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </Expander>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>
